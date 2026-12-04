@@ -303,7 +303,7 @@ Future<bool> confirmCancel(
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 decoration: BoxDecoration(
-                  color: colors.background,
+                  color: colors.inset,
                   borderRadius: BorderRadius.circular(18),
                 ),
                 child: Column(

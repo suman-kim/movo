@@ -378,7 +378,7 @@ class _FareCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 8, 14, 12),
       decoration: BoxDecoration(
-        color: colors.background,
+        color: colors.inset,
         borderRadius: BorderRadius.circular(18),
       ),
       child: Column(

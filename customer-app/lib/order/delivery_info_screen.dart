@@ -470,7 +470,7 @@ class _DeliveryInfoScreenState extends State<DeliveryInfoScreen> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
               decoration: BoxDecoration(
-                color: colors.background,
+                color: colors.inset,
                 borderRadius: BorderRadius.circular(16),
               ),
               child: _InlineField(
@@ -569,7 +569,7 @@ class _DeliveryInfoScreenState extends State<DeliveryInfoScreen> {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
           decoration: BoxDecoration(
-            color: colors.background,
+            color: colors.inset,
             borderRadius: BorderRadius.circular(14),
           ),
           child: Row(
@@ -607,6 +607,7 @@ class _Card extends StatelessWidget {
     padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 20),
     decoration: BoxDecoration(
       color: context.colors.surface,
+      boxShadow: context.colors.cardShadow,
       borderRadius: BorderRadius.circular(24),
     ),
     child: Column(
@@ -662,7 +663,7 @@ class _CargoTile extends StatelessWidget {
         child: Container(
           height: 74,
           decoration: BoxDecoration(
-            color: selected ? colors.primary : colors.background,
+            color: selected ? colors.primary : colors.inset,
             borderRadius: BorderRadius.circular(16),
           ),
           child: Column(
@@ -885,7 +886,7 @@ class _HelpOption extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           decoration: BoxDecoration(
-            color: selected ? colors.surface : colors.background,
+            color: selected ? colors.surface : colors.inset,
             borderRadius: shape,
           ),
           // 테두리를 안쪽에 그려 고를 때 크기가 바뀌지 않게 한다.
@@ -974,7 +975,7 @@ class _FloorBox extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(12, 14, 12, 12),
       decoration: BoxDecoration(
-        color: colors.background,
+        color: colors.inset,
         borderRadius: BorderRadius.circular(18),
       ),
       child: Column(
@@ -1315,7 +1316,7 @@ class _DayCard extends StatelessWidget {
         child: Container(
           height: 60,
           decoration: BoxDecoration(
-            color: selected ? colors.primary : colors.background,
+            color: selected ? colors.primary : colors.inset,
             borderRadius: BorderRadius.circular(16),
           ),
           child: Column(
@@ -1371,7 +1372,7 @@ class _HourCard extends StatelessWidget {
           height: 42,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: selected ? MovoPalette.lime : colors.background,
+            color: selected ? MovoPalette.lime : colors.inset,
             borderRadius: shape,
           ),
           foregroundDecoration: selected
