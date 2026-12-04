@@ -112,15 +112,15 @@ class DriverCard extends StatelessWidget {
   /// null이면 전화 버튼을 숨긴다 (끝난 주문).
   final VoidCallback? onCall;
 
-  /// 흰 패널 위에 놓일 때 — 카드가 바탕색, 버튼이 흰색이 된다.
+  /// 흰 패널 위에 놓일 때 — 카드가 옅은 칸 색, 버튼이 흰색이 된다.
   final bool onSurface;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final buttonColor = onSurface ? colors.surface : colors.background;
+    final buttonColor = onSurface ? colors.surface : colors.inset;
     return MovoCard(
-      color: onSurface ? colors.background : colors.surface,
+      color: onSurface ? colors.inset : colors.surface,
       padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
       child: Row(
         children: [

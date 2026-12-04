@@ -378,6 +378,7 @@ class _Shortcut extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 14),
       decoration: BoxDecoration(
         color: context.colors.surface,
+        boxShadow: context.colors.cardShadow,
         borderRadius: BorderRadius.circular(13),
       ),
       child: Row(

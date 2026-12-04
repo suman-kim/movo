@@ -212,6 +212,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: colors.surface,
+                  boxShadow: colors.cardShadow,
                   borderRadius: BorderRadius.circular(24),
                 ),
                 child: Text(
@@ -263,6 +264,7 @@ class _Bell extends StatelessWidget {
             Container(
               decoration: BoxDecoration(
                 color: context.colors.surface,
+                boxShadow: context.colors.cardShadow,
                 shape: BoxShape.circle,
               ),
               alignment: Alignment.center,

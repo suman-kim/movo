@@ -262,6 +262,10 @@ class MovoButton extends StatelessWidget {
             color: bg,
             border: border,
             borderRadius: BorderRadius.circular(radius),
+            // 카드색 버튼은 흰 바탕 위에서 그림자로 보이게 한다.
+            boxShadow: kind == MovoButtonKind.surface && bg == colors.surface
+                ? colors.cardShadow
+                : null,
           ),
           child: Center(
             widthFactor: expand ? null : 1,
@@ -680,12 +684,18 @@ class MovoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+    final fill = color ?? colors.surface;
     final card = Container(
       padding: padding,
       decoration: BoxDecoration(
-        color: color ?? context.colors.surface,
+        color: fill,
         borderRadius: BorderRadius.circular(radius),
         border: border,
+        // 카드색 카드만 그림자로 바탕과 구분한다 (테두리를 준 카드나 다른 색 카드는 그대로).
+        boxShadow: fill == colors.surface && border == null
+            ? colors.cardShadow
+            : null,
       ),
       child: child,
     );

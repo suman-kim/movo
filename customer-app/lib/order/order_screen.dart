@@ -261,7 +261,7 @@ class SearchingView extends StatelessWidget {
                       vertical: 14,
                     ),
                     decoration: BoxDecoration(
-                      color: colors.background,
+                      color: colors.inset,
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Column(

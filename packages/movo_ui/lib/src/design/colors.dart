@@ -21,12 +21,13 @@ abstract final class MovoPalette {
   static const dangerNight = Color(0xFF3A2522);
 }
 
-/// 역할별 색. 고객 앱은 [light], 기사 앱은 [dark]를 쓴다 — 같은 화면 코드가 두 앱의 색으로 그려진다.
+/// 역할별 색. 고객 앱은 [light](흰 바탕), 기사 앱은 [dark]를 쓴다 — 같은 화면 코드가 두 앱의 색으로 그려진다.
 @immutable
 class MovoColors extends ThemeExtension<MovoColors> {
   const MovoColors({
     required this.brightness,
     required this.background,
+    required this.inset,
     required this.surface,
     required this.surfaceMuted,
     required this.surfaceSunken,
@@ -56,12 +57,17 @@ class MovoColors extends ThemeExtension<MovoColors> {
     required this.toggleKnobOff,
     required this.progressOff,
     required this.scrim,
+    required this.cardShadow,
   });
 
   final Brightness brightness;
 
   /// 화면 바탕
   final Color background;
+
+  /// 카드 안의 옅은 칸 (요금 요약, 요청사항 입력, 고르지 않은 선택지).
+  /// 바탕과 카드가 둘 다 흰색인 밝은 테마에서도 카드 안에서 칸이 보이게 한다.
+  final Color inset;
 
   /// 카드·입력란·시트
   final Color surface;
@@ -116,11 +122,16 @@ class MovoColors extends ThemeExtension<MovoColors> {
   final Color progressOff;
   final Color scrim;
 
+  /// 카드 그림자. 밝은 테마는 바탕과 카드가 같은 흰색이라 테두리 없이 그림자로 구분하고,
+  /// 어두운 테마는 카드가 바탕보다 밝아 그림자를 쓰지 않는다.
+  final List<BoxShadow> cardShadow;
+
   bool get isDark => brightness == Brightness.dark;
 
   static const light = MovoColors(
     brightness: Brightness.light,
-    background: MovoPalette.paper,
+    background: MovoPalette.white,
+    inset: MovoPalette.paper,
     surface: MovoPalette.white,
     surfaceMuted: Color(0xFFECEAE4),
     surfaceSunken: Color(0xFFF1F0EB),
@@ -150,11 +161,21 @@ class MovoColors extends ThemeExtension<MovoColors> {
     toggleKnobOff: MovoPalette.white,
     progressOff: Color(0xFFECEAE4),
     scrim: Color(0x66000000),
+    cardShadow: [
+      BoxShadow(color: Color(0x0F121212), blurRadius: 2, offset: Offset(0, 1)),
+      BoxShadow(
+        color: Color(0x14121212),
+        blurRadius: 18,
+        spreadRadius: -4,
+        offset: Offset(0, 6),
+      ),
+    ],
   );
 
   static const dark = MovoColors(
     brightness: Brightness.dark,
     background: MovoPalette.night,
+    inset: MovoPalette.night,
     surface: Color(0xFF1A1C1F),
     surfaceMuted: Color(0xFF26292D),
     surfaceSunken: Color(0xFF26292D),
@@ -184,6 +205,7 @@ class MovoColors extends ThemeExtension<MovoColors> {
     toggleKnobOff: Color(0xFF8E9196),
     progressOff: Color(0xFF2C2F33),
     scrim: Color(0x99000000),
+    cardShadow: [],
   );
 
   @override
